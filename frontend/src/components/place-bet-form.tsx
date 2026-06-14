@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import clsx from "clsx";
 import { Market, MarketStatus } from "@/lib/contract/types";
 import { useWallet } from "@/lib/wallet/use-wallet";
@@ -33,13 +33,11 @@ export function PlaceBetForm({ market, onBetSuccess }: PlaceBetFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [isMarketClosed, setIsMarketClosed] = useState(false);
-
-  useEffect(() => {
-    const now = Math.floor(Date.now() / 1000);
-    const marketStatus = getMarketStatus(market, now);
-    setIsMarketClosed(marketStatus !== MarketStatus.Active);
-  }, [market]);
+  
+const now = Math.floor(Date.now() / 1000);
+const status = getMarketStatus(market, now);
+const isMarketClosed = status !== MarketStatus.Active;
+ 
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
