@@ -133,7 +133,7 @@ export function PlaceBetForm({ market, onBetSuccess }: PlaceBetFormProps) {
     return (
       <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
         <p className="text-sm text-slate-600">
-          {marketStatus === MarketStatus.Resolved
+          {status === MarketStatus.Resolved
             ? "This market has been resolved"
             : "This market is no longer accepting bets"}
         </p>
